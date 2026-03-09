@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Undang Undang SAMP</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+background:white;
+padding:30px;
+margin:50px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+padding:10px 20px;
+background:#1e3a8a;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3b82f6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⚖ Kalkulator Hukuman SAMP</h2>
+
+<label>
+<input type="checkbox" value="20" data-denda="5000">
+Penculikan
+</label><br><br>
+
+<label>
+<input type="checkbox" value="15" data-denda="3000">
+Perampokan
+</label><br><br>
+
+<label>
+<input type="checkbox" value="30" data-denda="10000">
+Pembunuhan
+</label><br><br>
+
+<button onclick="hitung()">Hitung Hukuman</button>
+
+<h3 id="hasil"></h3>
+
+</div>
+
+<script>
+
+function hitung(){
+
+let penjara = 0;
+let denda = 0;
+
+document.querySelectorAll("input:checked").forEach(function(item){
+
+penjara += parseInt(item.value);
+denda += parseInt(item.dataset.denda);
+
+});
+
+document.getElementById("hasil").innerHTML =
+"Total Penjara: "+penjara+" menit <br> Total Denda: $"+denda;
+
+}
+
+</script>
+
+</body>
+</html>
